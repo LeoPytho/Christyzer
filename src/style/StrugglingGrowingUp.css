@@ -1,0 +1,286 @@
+.campaign-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: #0F102E;
+  background-size: cover;
+  background-position: center;
+  background-attachment: scroll;
+  background-image: linear-gradient(rgba(15, 16, 46, 0.5), rgba(15, 16, 46, 0.5)), var(--bg-image);
+  padding: 80px 0;
+}
+
+.campaign-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(180deg, #0F102E 0%, #0F102E 5%, rgba(15, 16, 46, 0.8) 25%, transparent 45%),
+    linear-gradient(to top, #0F102E 0%, rgba(15, 16, 46, 0.95) 15%, rgba(15, 16, 46, 0.7) 35%, transparent 55%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Floating elements animation */
+.floating-elements {
+  position: absolute;
+  width: 300%;
+  height: 100%;
+  background: url('https://svgshare.com/i/11rN.svg') repeat-x;
+  background-size: contain;
+  animation: moveElements 80s linear infinite;
+  opacity: 0.8;
+  top: 0;
+  left: -100%;
+  z-index: 2;
+}
+
+@keyframes moveElements {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Overlay gradient */
+.overlay-gradient {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 25%;
+  background: linear-gradient(to top, #0F102E 0%, rgba(15, 16, 46, 0.5) 10%, rgba(15, 16, 46, 0.2) 25%, transparent 100%);
+  z-index: 3;
+}
+
+/* Campaign content */
+.campaign-content {
+  position: relative;
+  z-index: 4;
+  color: #fff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 160px);
+  padding: 40px 2rem;
+  gap: 40px;
+}
+
+.content-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  width: 100%;
+  max-width: 800px;
+}
+
+.poster-card {
+  text-align: center;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.poster-card img {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  cursor: pointer;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(255, 105, 180, 0.3);
+  transition: all 0.3s ease;
+  border: 3px solid rgba(255, 105, 180, 0.2);
+  display: block;
+  margin: 0 auto;
+}
+
+.poster-card:hover img {
+  transform: scale(1.05);
+  box-shadow: 0 30px 70px rgba(255, 105, 180, 0.5);
+}
+
+.poster-button {
+  background: linear-gradient(135deg, #2980b9, #3498db);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+}
+
+.poster-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(52, 152, 219, 0.5);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  align-items: center;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.content-text {
+  width: 100%;
+}
+
+.content-text p {
+  font-size: 1.1rem;
+  color: #ddd;
+  line-height: 1.8;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: justify;
+}
+
+.action-button {
+  background: linear-gradient(135deg, #f39c12, #e67e22);
+  color: white;
+  border: none;
+  padding: 15px 45px;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 30px rgba(243, 156, 18, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.action-button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(243, 156, 18, 0.6);
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .campaign-section {
+    padding: 60px 0;
+  }
+
+  .campaign-content {
+    gap: 30px;
+    padding: 30px 2rem;
+    min-height: calc(100vh - 120px);
+  }
+
+  .content-container {
+    gap: 30px;
+  }
+
+  .poster-card img {
+    max-width: 240px;
+  }
+
+  .content-text p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .campaign-section {
+    padding: 50px 0;
+    min-height: auto;
+  }
+
+  .campaign-content {
+    gap: 30px;
+    padding: 30px 1.5rem;
+    min-height: auto;
+  }
+
+  .content-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 600px;
+  }
+
+  .poster-card img {
+    max-width: 180px;
+  }
+
+  .poster-button {
+    padding: 10px 20px;
+    font-size: 0.85rem;
+    margin-top: 15px;
+  }
+
+  .content-text p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    text-align: center;
+    padding: 0 15px;
+  }
+
+  .action-button {
+    padding: 12px 35px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .campaign-section {
+    min-height: auto;
+    padding: 40px 0;
+  }
+
+  .campaign-content {
+    gap: 25px;
+    padding: 30px 15px;
+    justify-content: flex-start;
+    min-height: auto;
+  }
+
+  .content-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    max-width: 100%;
+  }
+
+  .poster-card img {
+    max-width: 140px;
+  }
+
+  .poster-button {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    margin-top: 12px;
+  }
+
+  .content-text p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    text-align: center;
+    padding: 0 10px;
+  }
+
+  .action-button {
+    padding: 12px 30px;
+    font-size: 0.85rem;
+  }
+}
+
+

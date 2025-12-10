@@ -1,0 +1,155 @@
+.structured-footer {
+  background-color: #0F102E;
+  color: #fff;
+  padding: 3rem 1rem 2rem;
+  font-family: 'Segoe UI', sans-serif;
+  position: relative;
+}
+
+.structured-footer::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(to bottom, transparent, #0F102E);
+  pointer-events: none;
+}
+
+.structured-footer .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.footer-logo-img-large {
+  width: 80px;
+  height: auto;
+}
+
+.footer-logo-text {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.footer-description {
+  margin: 0;
+  font-size: 1rem;
+  color: #f0f0f0;
+}
+
+.footer-columns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 3rem;
+  margin-bottom: 2rem;
+}
+
+.footer-group h5 {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.footer-group ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-group ul li {
+  margin-bottom: 0.4rem;
+}
+
+.footer-group ul li a {
+  text-decoration: none;
+  color: #fff;
+  transition: opacity 0.3s ease;
+}
+
+.footer-group ul li a:hover {
+  opacity: 0.8;
+}
+
+.social-nayla-pairs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.social-row {
+  display: flex;
+  justify-content: space-between;
+  width: 180px;
+}
+
+.social-row a {
+  text-decoration: none;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.footer-bottom {
+  border-top: 1px solid #ccc;
+  padding-top: 1rem;
+  font-size: 0.85rem;
+  color: #ddd;
+}
+
+.hashtag-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+  .footer-columns {
+    flex-wrap: wrap;
+    flex-direction: row;
+    gap: 1rem;
+  }
+  .footer-columns > .footer-group:nth-child(1),
+  .footer-columns > .footer-group:nth-child(2) {
+    width: 35%;
+  }
+  .footer-columns > .footer-group:nth-child(n+3) {
+    width: 100%;
+  }
+  .social-row {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .footer-logo-img-large {
+    width: 60px;
+  }
+  .footer-logo-text {
+    font-size: 1.5rem;
+  }
+  .footer-group ul li a,
+  .social-row a {
+    font-size: 0.95rem;
+  }
+  .footer-description {
+    font-size: 0.9rem;
+  }
+  .hashtag-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.2rem 1rem;
+  }
+  .hashtag-list li {
+    white-space: nowrap;
+  }
+}

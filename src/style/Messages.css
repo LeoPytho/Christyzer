@@ -1,0 +1,410 @@
+.messages-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: #0F102E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+}
+
+/* Gradient circle at top */
+.gradient-circle {
+  position: absolute;
+  top: -350px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1000px;
+  height: 700px;
+  background: radial-gradient(ellipse at center, 
+    #0A3561 0%, 
+    rgba(10, 53, 97, 0.9) 20%,
+    rgba(10, 53, 97, 0.7) 35%,
+    rgba(10, 53, 97, 0.5) 50%,
+    rgba(10, 53, 97, 0.3) 65%,
+    rgba(10, 53, 97, 0.15) 80%,
+    transparent 100%
+  );
+  border-radius: 50%;
+  filter: blur(40px);
+  z-index: 1;
+}
+
+/* Messages content */
+.messages-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  width: 100%;
+  text-align: center;
+  color: #fff;
+}
+
+.messages-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: #fff;
+  line-height: 1.3;
+}
+
+.messages-description {
+  font-size: 1rem;
+  color: #ddd;
+  line-height: 1.8;
+  margin-bottom: 40px;
+  padding: 0 20px;
+}
+
+/* Message form */
+.message-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Name input styling */
+.name-input {
+  width: 100%;
+  padding: 18px 20px;
+  border-radius: 15px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.95);
+  font-size: 1rem;
+  font-family: inherit;
+  color: #333;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.name-input::placeholder {
+  color: #999;
+  font-weight: 500;
+}
+
+.name-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.3);
+  background-color: #fff;
+}
+
+.name-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Message input styling */
+.message-input {
+  width: 100%;
+  padding: 20px;
+  border-radius: 15px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.95);
+  font-size: 1rem;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 150px;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+.message-input::placeholder {
+  color: #999;
+}
+
+.message-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.3);
+  background-color: #fff;
+}
+
+.message-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-note {
+  font-size: 0.85rem;
+  color: #bbb;
+  margin: 0;
+  text-align: left;
+}
+
+.submit-button {
+  background: linear-gradient(135deg, #2980b9, #3498db);
+  color: white;
+  border: none;
+  padding: 15px 50px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
+  align-self: center;
+  margin-top: 10px;
+}
+
+.submit-button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(52, 152, 219, 0.6);
+  background: linear-gradient(135deg, #3498db, #2980b9);
+}
+
+.submit-button:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  padding: 40px;
+  border-radius: 20px;
+  max-width: 450px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: white;
+}
+
+.modal-icon.success {
+  background: linear-gradient(135deg, #27ae60, #2ecc71);
+  box-shadow: 0 10px 30px rgba(46, 204, 113, 0.4);
+}
+
+.modal-icon.error {
+  background: linear-gradient(135deg, #c0392b, #e74c3c);
+  box-shadow: 0 10px 30px rgba(231, 76, 60, 0.4);
+}
+
+.modal-message {
+  color: #fff;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.modal-button {
+  background: linear-gradient(135deg, #2980b9, #3498db);
+  color: white;
+  border: none;
+  padding: 12px 40px;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+}
+
+.modal-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(52, 152, 219, 0.5);
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .messages-section {
+    padding: 60px 20px;
+  }
+
+  .gradient-circle {
+    width: 900px;
+    height: 600px;
+    top: -320px;
+    filter: blur(35px);
+  }
+
+  .messages-title {
+    font-size: 2.2rem;
+  }
+
+  .messages-description {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .messages-section {
+    padding: 50px 20px;
+    min-height: auto;
+  }
+
+  .gradient-circle {
+    width: 800px;
+    height: 550px;
+    top: -300px;
+    filter: blur(30px);
+  }
+
+  .messages-content {
+    max-width: 600px;
+  }
+
+  .messages-title {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+  }
+
+  .messages-description {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 35px;
+    padding: 0 15px;
+  }
+
+  .name-input {
+    padding: 16px 18px;
+    font-size: 0.95rem;
+  }
+
+  .message-input {
+    padding: 18px;
+    font-size: 0.95rem;
+    min-height: 140px;
+  }
+
+  .submit-button {
+    padding: 13px 40px;
+    font-size: 0.95rem;
+  }
+
+  .modal-content {
+    padding: 30px;
+  }
+
+  .modal-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 2rem;
+  }
+
+  .modal-message {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .messages-section {
+    padding: 40px 15px;
+  }
+
+  .gradient-circle {
+    width: 700px;
+    height: 500px;
+    top: -280px;
+    filter: blur(25px);
+  }
+
+  .messages-title {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  .messages-description {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    padding: 0 10px;
+  }
+
+  .name-input {
+    padding: 14px 15px;
+    font-size: 0.9rem;
+    border-radius: 12px;
+  }
+
+  .message-input {
+    padding: 15px;
+    font-size: 0.9rem;
+    min-height: 130px;
+    border-radius: 12px;
+  }
+
+  .form-note {
+    font-size: 0.8rem;
+  }
+
+  .submit-button {
+    padding: 12px 35px;
+    font-size: 0.9rem;
+  }
+
+  .modal-content {
+    padding: 25px;
+  }
+
+  .modal-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+  }
+
+  .modal-message {
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+  }
+
+  .modal-button {
+    padding: 10px 35px;
+    font-size: 0.9rem;
+  }
+}

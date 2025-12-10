@@ -1,0 +1,61 @@
+/* NavbarComponents.css */
+
+/* Wrapper untuk navbar */
+.navbar-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  padding: 1.5rem 2rem;
+  pointer-events: none;
+  background: transparent;
+}
+
+.navbar-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  pointer-events: auto;
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Logo Link */
+.logo-link {
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.logo-link:hover {
+  transform: scale(1.05);
+}
+
+/* Logo Image */
+.logo-image {
+  height: 60px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Mobile styles */
+@media (max-width: 991px) {
+  .navbar-wrapper {
+    padding: 1rem;
+  }
+  
+  .logo-image {
+    height: 50px;
+  }
+}
+
+/* Desktop styles */
+@media (min-width: 992px) {
+  .navbar-wrapper {
+    padding: 1.5rem 2rem;
+  }
+  
+  .logo-image {
+    height: 60px;
+  }
+}

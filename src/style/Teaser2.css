@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Marcellus+SC&display=swap');
+.teaser2-wrapper {
+  padding: 6rem 1rem 4rem;
+  background: linear-gradient(rgba(15, 16, 46, 0.8), rgba(15, 16, 46, 0.8)), url('https://files.catbox.moe/mbwpzv.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  font-family: 'Segoe UI', sans-serif;
+  min-height: 100vh;
+}
+.teaser2-heading {
+  margin-bottom: 2rem;
+}
+.teaser2-title {
+  font-family: 'Marcellus SC', serif;
+  font-size: 2.3rem;
+  font-weight: normal;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  color: #fff;
+}
+.teaser2-title .latin {
+  display: inline;
+  color: #fff;
+}
+.teaser2-title .japanese {
+  font-size: 2.2rem;
+  font-family: "Noto Serif JP", serif;
+  font-weight: 590;
+  display: inline;
+  color: #fff;
+}
+.teaser2-logo-paragraph {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  max-width: 900px;
+  margin: 2rem auto;
+  text-align: left;
+}
+.logo-square {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 30px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+.teaser2-text {
+  flex: 1;
+  min-width: 260px;
+}
+.teaser2-text p {
+  font-size: 1rem;
+  color: #ddd;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+.teaser2-photo-frame {
+  background: rgba(20, 25, 60, 0.9);
+  border: 1px solid rgba(255, 105, 180, 0.2);
+  padding: 1rem;
+  margin: 3rem auto 2rem;
+  max-width: 720px;
+  backdrop-filter: blur(10px);
+  border-radius: 30px;
+}
+.teaser2-photo-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: none;
+  border-radius: 30px;
+}
+.image-caption {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: #bbb;
+  font-style: italic;
+  text-align: center;
+  line-height: 1.5;
+}
+.image-title {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+/* Responsive design */
+@media (max-width: 768px) {
+  .teaser2-wrapper {
+    padding: 4rem 1rem 2rem;
+  }
+  .teaser2-title {
+    font-size: 1.8rem;
+  }
+  .teaser2-title .japanese {
+    font-size: 1.7rem;
+  }
+  .teaser2-logo-paragraph {
+    gap: 1rem;
+    margin: 1.5rem auto;
+  }
+  .logo-square {
+    width: 120px;
+    height: 120px;
+  }
+  .teaser2-text p {
+    font-size: 0.95rem;
+  }
+  .teaser2-photo-frame {
+    margin: 2rem auto 1.5rem;
+    padding: 0.75rem;
+  }
+  .image-caption {
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 480px) {
+  .teaser2-wrapper {
+    padding: 3rem 0.75rem 1.5rem;
+  }
+  .teaser2-title {
+    font-size: 1.5rem;
+  }
+  .teaser2-title .japanese {
+    font-size: 1.4rem;
+  }
+  .teaser2-logo-paragraph {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem auto;
+  }
+  .logo-square {
+    width: 100px;
+    height: 100px;
+  }
+  .teaser2-text {
+    text-align: center;
+  }
+  .teaser2-text p {
+    font-size: 0.9rem;
+  }
+  .teaser2-photo-frame {
+    margin: 1.5rem auto 1rem;
+  }
+  .image-caption {
+    font-size: 0.8rem;
+  }
+}
